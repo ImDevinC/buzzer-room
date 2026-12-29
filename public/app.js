@@ -313,6 +313,7 @@ document.querySelector(".brand").addEventListener("click", (event) => {
 });
 
 const saved = savedSession();
+colorInput.value = `#${Math.floor(Math.random() * 0x1000000).toString(16).padStart(6, "0")}`;
 if (codePattern.test(displayCode)) {
   session = saved?.mode === "display" && saved.code === displayCode
     ? saved
