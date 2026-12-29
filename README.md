@@ -17,7 +17,13 @@ Open `http://localhost:8787`. To play from other devices on your local network, 
 1. Enter a name, choose a color, and select **Create room**.
 2. Share the five-digit code. Up to seven more players can select **Join a room** and enter that code. Each name must be unique in the room.
 3. Tap **Buzz in** or press Space. The first buzz the room receives wins, so network delay can affect the order.
-4. For a shared screen, open **TV display**. Select **Enable sound** in that tab if you want it to play the buzzer. In desktop Chrome, select **⋮ → Cast, save, and share → Cast**, then choose your TV. You can also open the display URL in a browser on the TV.
+4. In Chrome on Android, select **Cast to TV** when a Google Cast device is available. Your phone stays on the buzzer. You can also open **TV display** on a TV browser, or cast that tab from desktop Chrome with **⋮ → Cast, save, and share → Cast**. Select **Enable sound** in a browser display to hear the buzzer there.
+
+### Enable Google Cast
+
+Register a **Custom Receiver** in the [Google Cast SDK Developer Console](https://cast.google.com/publish/) with the URL `https://buzzer.imdevinc.com/?cast-receiver=1`. Set `applicationId` in `public/cast.js` to the receiver's app ID and deploy. The Cast button stays hidden until an app ID is set and Chrome finds a device.
+
+Register your Cast device for testing an unpublished receiver. Publish the receiver to make it available to other Cast devices. Keep the Android phone and TV on the same Wi-Fi network.
 
 ## Deploy to Cloudflare Workers Free
 

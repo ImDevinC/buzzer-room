@@ -1,3 +1,5 @@
+import { setupCastSender, startCastReceiver } from "./cast.js";
+
 const byId = (id) => document.getElementById(id);
 const lobby = byId("lobby");
 const game = byId("game");
@@ -15,6 +17,8 @@ const countdownBar = byId("countdown-bar");
 const sessionKey = "buzzer-room";
 const url = new URL(location.href);
 const displayCode = url.searchParams.get("display");
+const castReceiver = url.searchParams.has("cast-receiver");
+const receiverWaiting = byId("receiver-waiting");
 const codePattern = /^\d{5}$/;
 
 let session;
@@ -26,6 +30,7 @@ let attempts = 0;
 let countdown;
 let audio;
 let soundEnabled = false;
+let castSender;
 
 function savedSession() {
   try {
@@ -36,6 +41,7 @@ function savedSession() {
 }
 
 function saveSession(value) {
+  if (castReceiver) return;
   try {
     if (value) sessionStorage.setItem(sessionKey, JSON.stringify(value));
     else sessionStorage.removeItem(sessionKey);
@@ -77,14 +83,21 @@ function showLobby(error = "") {
   state = null;
   attempts = 0;
   saveSession(null);
+  setConnection("");
+  document.body.classList.remove("display", "has-winner");
+  game.hidden = true;
+  if (castReceiver) {
+    receiverWaiting.hidden = false;
+    byId("receiver-status").textContent = error || "Choose Cast to TV from a player’s phone.";
+    return;
+  }
+
+  castSender?.stop();
   if (displayCode !== null && location.search) history.replaceState(null, "", "/");
   if (last?.code) {
     setMode("join");
     codeInput.value = last.code;
   }
-  setConnection("");
-  document.body.classList.remove("display", "has-winner");
-  game.hidden = true;
   lobby.hidden = false;
   form.inert = false;
   enter.disabled = false;
@@ -124,7 +137,10 @@ function connect() {
     setConnection("Live");
     if (firstView) openGame();
     render(message);
-    if (firstView && session.mode !== "display") buzzer.focus();
+    if (firstView && session.mode !== "display") {
+      buzzer.focus();
+      void castSender?.showRoomOnTv();
+    }
     if (message.sound && soundEnabled) playBuzz();
   });
   current.addEventListener("close", ({ code }) => {
@@ -155,6 +171,7 @@ function openGame() {
   byId("leave").textContent = display ? "Exit display" : "Leave";
   byId("announcement").textContent = "";
   lobby.hidden = true;
+  receiverWaiting.hidden = true;
   game.hidden = false;
 }
 
@@ -312,9 +329,24 @@ document.querySelector(".brand").addEventListener("click", (event) => {
   showLobby();
 });
 
-const saved = savedSession();
+const saved = castReceiver ? null : savedSession();
 colorInput.value = `#${Math.floor(Math.random() * 0x1000000).toString(16).padStart(6, "0")}`;
-if (codePattern.test(displayCode)) {
+if (castReceiver) {
+  lobby.hidden = true;
+  document.body.classList.add("cast-receiver");
+  receiverWaiting.hidden = false;
+  void startCastReceiver((code, room) => {
+    if (session?.room === room) return;
+    showLobby();
+    session = { mode: "display", code, room, token: newToken() };
+    byId("receiver-status").textContent = "Connecting to room…";
+    setConnection("Connecting…");
+    void enableSound();
+    connect();
+  }).catch(() => {
+    byId("receiver-status").textContent = "Could not start Google Cast. Try connecting again.";
+  });
+} else if (codePattern.test(displayCode)) {
   session = saved?.mode === "display" && saved.code === displayCode
     ? saved
     : { mode: "display", code: displayCode, token: newToken() };
@@ -329,6 +361,10 @@ if (codePattern.test(displayCode)) {
   colorInput.value = saved.color;
   form.inert = true;
   enter.disabled = true;
+}
+if (!castReceiver && displayCode === null) {
+  castSender = setupCastSender(byId("cast-to-tv"), byId("cast-notice"), () =>
+    state && { code: state.code, room: state.id });
 }
 if (session) {
   setConnection("Connecting…");

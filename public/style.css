@@ -154,6 +154,9 @@ input[type="color"]::-moz-color-swatch { border: 1px solid var(--ink); }
 .has-winner :focus-visible { outline-color: var(--winner-text); }
 .display .stage { min-height: 59vh; }
 .display .footer { display: none; }
+.cast-notice { margin-bottom: 1rem; }
+.cast-receiver .actions, .cast-receiver #cast-help, .cast-receiver .footer { display: none; }
+.receiver-waiting { margin-block: 1.4rem; }
 details { margin-top: 1rem; font-size: .85rem; line-height: 1.5; }
 summary { width: fit-content; padding: .35rem .5rem; border: var(--border); background: var(--paper); color: var(--ink); font-weight: 700; }
 details p { margin-top: .35rem; }
