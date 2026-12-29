@@ -2,6 +2,7 @@
   "name": "buzzer-room",
   "main": "src/worker.js",
   "compatibility_date": "2026-04-07",
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "run_worker_first": ["/api/*"]
@@ -9,5 +10,10 @@
   "durable_objects": {
     "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "previews": {
+    "durable_objects": {
+      "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+    }
+  }
 }

@@ -21,7 +21,7 @@ Open `http://localhost:8787`. To play from other devices on your local network, 
 
 ## Deploy to Cloudflare Workers Free
 
-### Terraform
+### Infrastructure
 
 Set up your account's `workers.dev` subdomain in the Cloudflare dashboard first. Export `CLOUDFLARE_API_TOKEN` with **Account → Workers Scripts → Edit** for that account and **Zone → Zone → Read** for `imdevinc.com`.
 
@@ -36,20 +36,20 @@ terraform -chdir=terraform output -raw site_url
 
 Terraform finds the account from the token. If the token can see multiple accounts, set `TF_VAR_cloudflare_account_id` to select one.
 
-Terraform uploads the Worker and static files, creates the SQLite-backed Durable Object namespace, and attaches `buzzer.imdevinc.com` as a custom domain. Cloudflare creates the DNS record and TLS certificate. The `workers.dev` URL stays available as a second address. Run `terraform -chdir=terraform apply` again to publish changes.
+Terraform manages the Worker, its custom domain, and its URL settings. Cloudflare creates the DNS record and TLS certificate for `buzzer.imdevinc.com`. Run Terraform when infrastructure changes.
 
 If you already deployed with local state, run `terraform -chdir=terraform init -migrate-state` to copy it to S3.
 
-### Wrangler
+### Code deploys and previews
 
-If you prefer Wrangler, use it instead of Terraform for the same Worker.
+In Cloudflare, open **Workers & Pages → buzzer-room → Settings → Builds** and connect `ImDevinC/buzzer-room`. Use `main` as the production branch and enable Preview Builds. Leave the build command blank and set these commands:
 
-```sh
-npx --yes wrangler@4 login
-npx --yes wrangler@4 deploy
-```
+| Deployment | Command |
+| --- | --- |
+| Production | `npx --yes wrangler@4.177.0 deploy` |
+| Preview | `npx --yes wrangler@4.177.0 preview` |
 
-Use the `workers.dev` URL that Wrangler prints.
+Workers Builds deploys code and static files on pushes to `main`, including PR merges. For other branches, it deploys an isolated Worker Preview and posts the URL on the pull request. Each preview has its own Durable Object namespace.
 
 ## Room data
 
