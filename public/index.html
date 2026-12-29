@@ -61,11 +61,13 @@
         </div>
         <div class="actions">
           <button id="sound" class="button" type="button">Enable sound</button>
+          <button id="cast-to-tv" class="button" type="button" hidden>Cast to TV</button>
           <a id="display-link" class="button" target="_blank" rel="noopener" hidden>TV display ↗</a>
           <button id="fullscreen" class="button" type="button" hidden>Full screen</button>
           <button id="leave" class="button" type="button">Leave</button>
         </div>
       </div>
+      <p id="cast-notice" class="error cast-notice" role="status" hidden></p>
       <div id="stage" class="stage">
         <button id="buzzer" class="buzzer" type="button" aria-disabled="true">
           <span class="buzzer-icon" aria-hidden="true"></span>
@@ -94,6 +96,14 @@
         <p>In desktop Chrome, open ⋮ → Cast, save, and share → Cast. Select your TV to cast this tab.</p>
         <p>You can also open this page directly in a browser on your TV.</p>
       </details>
+    </section>
+
+    <section id="receiver-waiting" class="stage receiver-waiting" hidden>
+      <div class="stage-message">
+        <p class="eyebrow tag">TV DISPLAY</p>
+        <h1>Buzzer Room</h1>
+        <p id="receiver-status" role="status">Choose Cast to TV from a player’s phone.</p>
+      </div>
     </section>
   </main>
   <footer id="footer" class="shell footer"><span>BUZZER ROOM</span><span>ONE TAP. FIRST WINS.</span></footer>
