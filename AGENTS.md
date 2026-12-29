@@ -26,7 +26,7 @@ Review this file and [README.md](README.md) with every change. Update both in th
 - The Worker enforces eight players and a separate limit of eight read-only displays. It checks name uniqueness with a normalized, lowercase key. A matching session token and role can replace its old socket without using another slot.
 - The Durable Object decides the winner by arrival order. Keep the winner check and assignment synchronous. Reject buzzes for stale rounds. The server controls the five-second reset. Send the sound flag only when a buzz wins.
 - Use live memory and WebSocket attachments for room state. Attachments restore state after hibernation. The room expires 15 seconds after its last connection closes, including any display. The app has no database writes or score history.
-- Browser session storage lets a player reconnect after a refresh. Keep the chosen name and color on reconnect. Randomize the starting color for fresh player setup. Render player names as text.
+- Browser session storage lets a player reconnect after a refresh. Keep the room's name and color on reconnect. Store only the lobby name and color in local storage. Start with a random color if no color is saved. Render player names as text.
 - The browser display (`/?display=12345`) and the Cast receiver (`/?cast-receiver=1`) share the read-only view. Native Cast sends only the room code and UUID to the TV, which opens its own WebSocket. Keep the phone in player mode.
 
 ## Deployment boundaries

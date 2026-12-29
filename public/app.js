@@ -15,6 +15,7 @@ const displayLink = byId("display-link");
 const connection = byId("connection");
 const countdownBar = byId("countdown-bar");
 const sessionKey = "buzzer-room";
+const preferencesKey = "buzzer-room-preferences";
 const url = new URL(location.href);
 const displayCode = url.searchParams.get("display");
 const castReceiver = url.searchParams.has("cast-receiver");
@@ -47,6 +48,25 @@ function saveSession(value) {
     else sessionStorage.removeItem(sessionKey);
   } catch {
     // The live room also works when the browser blocks session storage.
+  }
+}
+
+function savedPreferences() {
+  try {
+    return JSON.parse(localStorage.getItem(preferencesKey));
+  } catch {
+    return null;
+  }
+}
+
+function savePreferences() {
+  try {
+    localStorage.setItem(preferencesKey, JSON.stringify({
+      name: nameInput.value,
+      color: colorInput.value,
+    }));
+  } catch {
+    // Players can still use the form when the browser blocks local storage.
   }
 }
 
@@ -268,6 +288,8 @@ function buzz() {
 
 byId("create-mode").addEventListener("click", () => setMode("create"));
 byId("join-mode").addEventListener("click", () => setMode("join"));
+nameInput.addEventListener("input", savePreferences);
+colorInput.addEventListener("input", savePreferences);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = nameInput.value.trim();
@@ -276,6 +298,7 @@ form.addEventListener("submit", (event) => {
     nameInput.focus();
     return;
   }
+  savePreferences();
   void enableSound();
   showError("");
   form.inert = true;
@@ -330,7 +353,13 @@ document.querySelector(".brand").addEventListener("click", (event) => {
 });
 
 const saved = castReceiver ? null : savedSession();
-colorInput.value = `#${Math.floor(Math.random() * 0x1000000).toString(16).padStart(6, "0")}`;
+const preferences = castReceiver ? null : savedPreferences();
+if (!castReceiver) {
+  nameInput.value = typeof preferences?.name === "string" ? preferences.name : "";
+  colorInput.value = /^#[\da-f]{6}$/i.test(preferences?.color)
+    ? preferences.color
+    : `#${Math.floor(Math.random() * 0x1000000).toString(16).padStart(6, "0")}`;
+}
 if (castReceiver) {
   lobby.hidden = true;
   document.body.classList.add("cast-receiver");
@@ -359,6 +388,7 @@ if (castReceiver) {
   session = saved;
   nameInput.value = saved.name;
   colorInput.value = saved.color;
+  if (!preferences) savePreferences();
   form.inert = true;
   enter.disabled = true;
 }
