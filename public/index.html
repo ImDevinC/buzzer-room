@@ -38,8 +38,12 @@
             <label>Player name
               <input id="name" maxlength="24" placeholder="e.g. Quiz Whiz" required>
             </label>
-            <label class="color-field"><input id="color" type="color" value="#6844cf">
-              <span>Your color <small>This lights up the room when you win.</small></span>
+            <label class="color-field">
+              <input id="color" type="color" value="#6844cf"
+                aria-labelledby="color-label" aria-describedby="color-hint">
+              <span><span id="color-label">Your color</span>
+                <small id="color-hint">This lights up the room when you win.</small>
+              </span>
             </label>
             <p id="form-error" class="error" role="alert" hidden></p>
             <button id="enter" class="primary" type="submit"><span>Create room</span><span aria-hidden="true">→</span></button>
