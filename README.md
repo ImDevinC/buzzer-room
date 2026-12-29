@@ -4,10 +4,12 @@ A game-show buzzer for up to eight players. Play at **[buzzer.imdevinc.com](http
 
 ## Play
 
-1. Enter a player name, choose a color, and select **Create room**. The color picker starts with a random color.
+1. Enter a player name, choose a color, and select **Create room**. The color picker starts with a random color on your first visit.
 2. Share the five-digit room code. Up to seven more players can join. Each player needs a different name.
 3. Tap **Buzz in** or press Space. The first buzz the room receives wins. Network delay can affect the order.
 4. Everyone sees the winner's name and color. The room resets after five seconds. There are no scores.
+
+The browser remembers your player name and color. The lobby fills them in when you refresh or return later.
 
 ### Show the room on a TV
 
@@ -28,6 +30,8 @@ npx --yes wrangler@4.177.0 dev
 Open `http://localhost:8787`. For other devices on your local network, add `--ip 0.0.0.0` and use the development computer's local IP address.
 
 To check the game, open two tabs. Create a room, join with a different name and color, then open **TV display**. Check that each screen shows the same winner and returns to ready after five seconds. Refresh a player tab and check that the room, name, and color stay the same.
+
+To check saved choices, change the name and color in the lobby and refresh before joining. Check that both fields keep their values in the same tab and in a new tab.
 
 ### Test Google Cast
 
