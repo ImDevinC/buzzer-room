@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e8">
+  <meta name="description" content="A game-show buzzer for up to eight players. Start a room, share a code, and buzz in.">
+  <title>Buzzer Room</title>
+  <link rel="icon" type="image/svg+xml" href="/bolt.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top shell">
+    <a class="brand" href="/"><img src="/bolt.svg" alt="" width="32" height="32"> Buzzer Room</a>
+    <p id="connection" class="connection" role="status" hidden></p>
+  </header>
+
+  <main class="shell">
+    <section id="lobby" class="lobby" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow tag"><span class="light"></span> LIVE GAME SHOW</p>
+        <h1 id="title">Ready, set,<br><em>buzz.</em></h1>
+        <p class="lede">Turn any phone into a game-show buzzer. Share a room code and see who buzzes in first.</p>
+        <p class="intro-note"><span class="eyebrow tag">UP TO 8 PLAYERS</span> <span class="eyebrow tag">5-SECOND RESET</span></p>
+      </div>
+      <div class="card">
+        <p class="eyebrow card-title" id="setup-title">Room setup</p>
+        <div class="card-body">
+          <div class="modes" role="group" aria-label="Room options">
+            <button id="create-mode" type="button" aria-pressed="true">Start a room</button>
+            <button id="join-mode" type="button" aria-pressed="false">Join a room</button>
+          </div>
+          <form id="room-form" aria-labelledby="setup-title">
+            <label id="code-field" hidden>Room code
+              <input id="code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="12345" disabled>
+            </label>
+            <label>Player name
+              <input id="name" maxlength="24" placeholder="e.g. Quiz Whiz" required>
+            </label>
+            <label class="color-field"><input id="color" type="color" value="#6844cf">
+              <span>Your color <small>This lights up the room when you win.</small></span>
+            </label>
+            <p id="form-error" class="error" role="alert" hidden></p>
+            <button id="enter" class="primary" type="submit"><span>Create room</span><span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="game" hidden>
+      <div class="room-bar">
+        <div class="room-id">
+          <span class="eyebrow">ROOM CODE</span>
+          <strong id="room-code"></strong>
+          <button id="copy" class="button" type="button">Copy code</button>
+        </div>
+        <div class="actions">
+          <button id="sound" class="button" type="button">Enable sound</button>
+          <a id="display-link" class="button" target="_blank" rel="noopener" hidden>TV display ↗</a>
+          <button id="fullscreen" class="button" type="button" hidden>Full screen</button>
+          <button id="leave" class="button" type="button">Leave</button>
+        </div>
+      </div>
+      <div id="stage" class="stage">
+        <button id="buzzer" class="buzzer" type="button" aria-disabled="true">
+          <span class="buzzer-icon" aria-hidden="true"></span>
+          <strong>BUZZ IN</strong>
+          <span id="buzzer-hint">Tap or press Space</span>
+        </button>
+        <div id="waiting" class="stage-message" hidden>
+          <p class="eyebrow tag">TV DISPLAY</p>
+          <h1>Ready to buzz</h1>
+          <p>Join on your phone with the room code above.</p>
+        </div>
+        <div id="result" class="stage-message" hidden>
+          <p class="eyebrow tag"><span class="light"></span> FIRST TO BUZZ</p>
+          <h1 id="winner" dir="auto"></h1>
+          <p>Next round in <span id="countdown">5</span>s</p>
+          <div class="countdown-track" aria-hidden="true"><div id="countdown-bar"></div></div>
+        </div>
+      </div>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <div class="room-footer">
+        <p id="player-count" class="eyebrow"></p>
+        <ul id="players" aria-label="Players"></ul>
+      </div>
+      <details id="cast-help" hidden>
+        <summary>How to cast this display</summary>
+        <p>In desktop Chrome, open ⋮ → Cast, save, and share → Cast. Select your TV to cast this tab.</p>
+        <p>You can also open this page directly in a browser on your TV.</p>
+      </details>
+    </section>
+  </main>
+  <footer id="footer" class="shell footer"><span>BUZZER ROOM</span><span>ONE TAP. FIRST WINS.</span></footer>
+</body>
+</html>
